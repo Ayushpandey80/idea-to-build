@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+:root {
+  --radius: 0rem;
+
+  /* Neo-Bauhaus Pop Palette */
+  /* Background: Cream/Bone (#F3F0E6) */
+  --background: #F3F0E6;
+  /* Foreground: High-contrast Black (#000000) */
+  --foreground: #000000;
+
+  /* Card: White (#FFFFFF) */
+  --card: #FFFFFF;
+  --card-foreground: #000000;
+
+  /* Popover: White (#FFFFFF) */
+  --popover: #FFFFFF;
+  --popover-foreground: #000000;
+
+  /* Primary: Retro Salmon (#FF6B6B) */
+  --primary: #FF6B6B;
+  --primary-foreground: #000000;
+
+  /* Secondary: Mint Teal (#4ECDC4) */
+  --secondary: #4ECDC4;
+  --secondary-foreground: #000000;
+
+  /* Muted: Slightly darker cream (#EBE8DE) */
+  --muted: #EBE8DE;
+  --muted-foreground: #666666;
+
+  /* Accent: Sunshine Yellow (#FFE66D) */
+  --accent: #FFE66D;
+  --accent-foreground: #000000;
+
+  /* Destructive: Standard Red */
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+
+  /* Border: Black (#000000) - Hard Edge */
+  --border: #000000;
+
+  /* Input: White (#FFFFFF) */
+  --input: #FFFFFF;
+
+  /* Ring: Black */
+  --ring: #000000;
+
+  --chart-1: #FF6B6B;
+  --chart-2: #4ECDC4;
+  --chart-3: #FFE66D;
+  --chart-4: #000000;
+  --chart-5: #FFFFFF;
+
+  --sidebar: #F3F0E6;
+  --sidebar-foreground: #000000;
+  --sidebar-primary: #FF6B6B;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #FFE66D;
+  --sidebar-accent-foreground: #000000;
+  --sidebar-border: #000000;
+  --sidebar-ring: #000000;
+}
+
+.dark {
+  /* Dark mode is inverse but keeps the vibe if possible, or we just force light mode for now as per "Modern yet Retro... replace Cyberpunk" */
+  /* For now, mapping dark mode to slightly deeper tones but keeping the pop */
+  --background: #1a1a1a;
+  --foreground: #F3F0E6;
+  --card: #2a2a2a;
+  --card-foreground: #F3F0E6;
+  --popover: #2a2a2a;
+  --popover-foreground: #F3F0E6;
+  --primary: #FF6B6B;
+  --primary-foreground: #000000;
+  --secondary: #4ECDC4;
+  --secondary-foreground: #000000;
+  --muted: #333333;
+  --muted-foreground: #999999;
+  --accent: #FFE66D;
+  --accent-foreground: #000000;
+  --destructive: #EF4444;
+  /* red-500 */
+  --destructive-foreground: #FFFFFF;
+  --border: #F3F0E6;
+  --input: #2a2a2a;
+  --ring: #F3F0E6;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .shadow-hard {
+    box-shadow: 4px 4px 0px 0px #000000;
+  }
+
+  .border-hard {
+    border: 2px solid #000000;
+  }
+}
